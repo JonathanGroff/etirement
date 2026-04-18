@@ -4,774 +4,608 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="Étirements" />
-<meta name="theme-color" content="#F4EFE8" />
-<title>Étirements — Programme quotidien</title>
+<meta name="theme-color" content="#F4EFE8" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#1A1815" media="(prefers-color-scheme: dark)" />
+<title>Étirements</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
+  /* THÈME CLAIR */
   :root {
     --bg: #F4EFE8;
     --bg-soft: #EAE3D7;
+    --bg-card: #FFFFFF;
     --ink: #2B2621;
     --ink-soft: #6B6258;
+    --ink-mute: #958B7F;
     --accent: #7A9E7E;
     --accent-dark: #4A6B4E;
     --accent-soft: #D4E0D3;
+    --accent-tint: rgba(122, 158, 126, 0.12);
     --warm: #C78D5E;
-    --card: #FFFFFF;
     --shadow: 0 4px 20px rgba(43, 38, 33, 0.06);
     --shadow-lg: 0 12px 40px rgba(43, 38, 33, 0.12);
+    --border: rgba(43, 38, 33, 0.08);
     --radius: 24px;
     --radius-sm: 16px;
     --safe-top: env(safe-area-inset-top, 0px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-  html, body {
-    height: 100%;
-    overflow: hidden;
-    overscroll-behavior: none;
+  /* THÈME SOMBRE */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1A1815;
+      --bg-soft: #252320;
+      --bg-card: #2A2824;
+      --ink: #F4EFE8;
+      --ink-soft: #B8AFA3;
+      --ink-mute: #857C72;
+      --accent: #8DB592;
+      --accent-dark: #A8C4AA;
+      --accent-soft: #3A4A3C;
+      --accent-tint: rgba(141, 181, 146, 0.15);
+      --warm: #D9A06F;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5);
+      --border: rgba(244, 239, 232, 0.1);
+    }
   }
 
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--bg); }
   body {
-    font-family: 'Manrope', -apple-system, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    font-size: 16px;
-    line-height: 1.5;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg); color: var(--ink);
+    font-size: 16px; line-height: 1.5;
     -webkit-font-smoothing: antialiased;
-    user-select: none;
-    -webkit-user-select: none;
+    user-select: none; -webkit-user-select: none;
   }
 
   .app {
-    height: 100dvh;
-    height: 100vh;
+    height: 100dvh; height: 100vh;
     padding-top: var(--safe-top);
-    padding-bottom: var(--safe-bottom);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
+    display: flex; flex-direction: column;
+    overflow: hidden; background: var(--bg);
   }
 
-  /* ============ SCREENS ============ */
   .screen {
-    flex: 1;
-    display: none;
-    flex-direction: column;
-    overflow-y: auto;
-    overflow-x: hidden;
+    flex: 1; display: none; flex-direction: column;
+    overflow-y: auto; overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
   }
   .screen.active { display: flex; }
 
   /* ============ HOME ============ */
-  .home {
-    padding: 24px 24px 32px;
-  }
+  .home { padding: 16px 20px calc(32px + var(--safe-bottom)); }
 
-  .home-header {
-    margin-top: 12px;
-    margin-bottom: 32px;
-  }
+  .home-header { margin-top: 16px; margin-bottom: 28px; }
 
   .home-greeting {
-    font-family: 'Manrope', sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    margin-bottom: 8px;
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-soft); margin-bottom: 10px;
   }
 
   .home-title {
     font-family: 'Fraunces', serif;
-    font-size: 40px;
-    font-weight: 500;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    color: var(--ink);
+    font-size: clamp(34px, 9vw, 44px);
+    font-weight: 500; line-height: 1.05;
+    letter-spacing: -0.02em; color: var(--ink);
   }
+  .home-title em { font-style: italic; color: var(--accent-dark); font-weight: 400; }
 
-  .home-title em {
-    font-style: italic;
-    color: var(--accent-dark);
-    font-weight: 400;
-  }
-
-  /* Week tracker */
   .week-card {
-    background: var(--card);
-    border-radius: var(--radius);
-    padding: 20px;
-    margin-bottom: 20px;
-    box-shadow: var(--shadow);
+    background: var(--bg-card); border-radius: var(--radius);
+    padding: 18px 18px 16px; margin-bottom: 16px;
+    box-shadow: var(--shadow); border: 1px solid var(--border);
   }
 
   .week-title {
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    margin-bottom: 14px;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-soft); margin-bottom: 14px;
   }
 
-  .week-days {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 6px;
-  }
+  .week-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
 
   .day {
-    aspect-ratio: 1;
-    border-radius: 12px;
+    aspect-ratio: 1; border-radius: 10px;
     background: var(--bg-soft);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: 11px;
-    color: var(--ink-soft);
-    font-weight: 500;
-    position: relative;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-size: 10px; color: var(--ink-soft);
+    font-weight: 500; position: relative;
+    transition: all 0.2s;
   }
-
   .day.today {
-    background: var(--accent-soft);
-    color: var(--accent-dark);
+    background: var(--accent-tint); color: var(--accent-dark);
+    box-shadow: inset 0 0 0 1.5px var(--accent);
   }
-
-  .day.done {
-    background: var(--accent);
-    color: white;
-  }
-
+  .day.done { background: var(--accent); color: white; }
+  @media (prefers-color-scheme: dark) { .day.done { color: var(--bg); } }
   .day.done::after {
-    content: "✓";
-    position: absolute;
-    font-size: 16px;
-    font-weight: 700;
-    margin-top: 14px;
+    content: "✓"; position: absolute;
+    font-size: 14px; font-weight: 800; margin-top: 12px;
   }
-
-  .day-label {
-    font-size: 10px;
-    margin-bottom: 2px;
-    opacity: 0.7;
-  }
-  .day-num {
-    font-size: 14px;
-    font-weight: 600;
-  }
+  .day-label { font-size: 9px; margin-bottom: 2px; opacity: 0.7; font-weight: 600; }
+  .day-num { font-size: 13px; font-weight: 700; }
 
   /* Session card */
   .session-card {
-    background: linear-gradient(135deg, #4A6B4E 0%, #7A9E7E 100%);
-    border-radius: var(--radius);
-    padding: 28px 24px;
-    color: white;
-    margin-bottom: 20px;
-    position: relative;
-    overflow: hidden;
+    background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent) 100%);
+    border-radius: var(--radius); padding: 24px 22px 22px;
+    color: white; margin-bottom: 18px;
+    position: relative; overflow: hidden;
     box-shadow: var(--shadow-lg);
   }
+  @media (prefers-color-scheme: dark) { .session-card { color: var(--bg); } }
 
   .session-card::before {
-    content: "";
-    position: absolute;
-    top: -60px;
-    right: -60px;
-    width: 200px;
-    height: 200px;
+    content: ""; position: absolute;
+    top: -80px; right: -60px;
+    width: 220px; height: 220px;
     border-radius: 50%;
-    background: rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.08);
   }
-
   .session-card::after {
-    content: "";
-    position: absolute;
-    bottom: -40px;
-    right: 20px;
-    width: 120px;
-    height: 120px;
+    content: ""; position: absolute;
+    bottom: -50px; right: 30px;
+    width: 140px; height: 140px;
     border-radius: 50%;
-    background: rgba(255,255,255,0.04);
+    background: rgba(255,255,255,0.05);
   }
 
   .session-label {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    opacity: 0.8;
-    margin-bottom: 8px;
-    position: relative;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    opacity: 0.85; margin-bottom: 10px; position: relative;
   }
-
   .session-title {
     font-family: 'Fraunces', serif;
-    font-size: 30px;
-    font-weight: 500;
-    line-height: 1.1;
-    letter-spacing: -0.01em;
-    margin-bottom: 16px;
-    position: relative;
+    font-size: clamp(26px, 7vw, 32px); font-weight: 500;
+    line-height: 1.1; letter-spacing: -0.015em;
+    margin-bottom: 18px; position: relative; max-width: 85%;
   }
-
   .session-meta {
-    display: flex;
-    gap: 20px;
-    margin-bottom: 24px;
-    position: relative;
+    display: flex; gap: 20px; margin-bottom: 22px;
+    position: relative; flex-wrap: wrap;
   }
-
   .session-meta-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 14px;
-    opacity: 0.9;
+    display: flex; align-items: center; gap: 7px;
+    font-size: 14px; font-weight: 500; opacity: 0.92;
   }
-
   .start-btn {
-    width: 100%;
-    padding: 18px;
-    border: none;
-    background: white;
-    color: var(--accent-dark);
+    width: 100%; padding: 17px; border: none;
+    background: white; color: var(--accent-dark);
     border-radius: 100px;
     font-family: 'Manrope', sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    cursor: pointer;
-    transition: transform 0.15s, box-shadow 0.15s;
-    position: relative;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    font-size: 16px; font-weight: 700;
+    cursor: pointer; transition: transform 0.12s;
+    position: relative; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
   }
+  .start-btn:active { transform: scale(0.98); }
 
-  .start-btn:active {
-    transform: scale(0.98);
-  }
-
-  /* Exercise preview list */
-  .preview-title {
+  .section-title {
     font-family: 'Fraunces', serif;
-    font-size: 20px;
-    font-weight: 500;
-    margin-bottom: 14px;
-    letter-spacing: -0.01em;
+    font-size: 22px; font-weight: 500;
+    letter-spacing: -0.01em; color: var(--ink);
+    margin-bottom: 12px; margin-top: 8px;
   }
 
-  .preview-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
+  .preview-list { display: flex; flex-direction: column; gap: 8px; }
   .preview-item {
-    background: var(--card);
-    border-radius: var(--radius-sm);
-    padding: 14px 16px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    box-shadow: var(--shadow);
-    cursor: pointer;
-    transition: transform 0.15s;
+    background: var(--bg-card); border-radius: var(--radius-sm);
+    padding: 14px; display: flex; align-items: center; gap: 14px;
+    box-shadow: var(--shadow); border: 1px solid var(--border);
+    cursor: pointer; transition: transform 0.12s;
   }
-
-  .preview-item:active {
-    transform: scale(0.98);
-  }
-
+  .preview-item:active { transform: scale(0.98); }
   .preview-num {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: var(--accent-soft);
-    color: var(--accent-dark);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 14px;
-    flex-shrink: 0;
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--accent-tint); color: var(--accent-dark);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-weight: 500; font-size: 15px; flex-shrink: 0;
   }
-
-  .preview-info {
-    flex: 1;
-    min-width: 0;
-  }
-
+  .preview-info { flex: 1; min-width: 0; }
   .preview-name {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--ink);
-    line-height: 1.3;
-    margin-bottom: 2px;
+    font-size: 15px; font-weight: 600;
+    color: var(--ink); line-height: 1.3; margin-bottom: 2px;
   }
+  .preview-duration { font-size: 12px; color: var(--ink-soft); font-weight: 500; }
+  .preview-chevron { color: var(--ink-mute); font-size: 20px; font-weight: 300; }
 
-  .preview-duration {
-    font-size: 12px;
-    color: var(--ink-soft);
+  .about-btn {
+    width: 100%; margin-top: 16px; padding: 16px 18px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: space-between;
+    cursor: pointer; text-align: left;
+    box-shadow: var(--shadow); color: var(--ink);
+    transition: transform 0.12s;
+    font-family: inherit;
   }
+  .about-btn:active { transform: scale(0.98); }
+  .about-btn-title { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+  .about-btn-sub { font-size: 13px; color: var(--ink-soft); }
 
-  .preview-chevron {
-    color: var(--ink-soft);
-    opacity: 0.4;
-  }
-
-  /* ============ SESSION SCREEN ============ */
-  .session {
-    background: var(--bg);
-    padding: 20px 20px 24px;
-  }
+  /* ============ SESSION ============ */
+  .session { padding: 12px 20px calc(16px + var(--safe-bottom)); }
 
   .session-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 24px;
+    display: flex; justify-content: space-between;
+    align-items: center; margin-bottom: 20px; gap: 14px;
   }
-
   .icon-btn {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: none;
-    background: var(--card);
+    width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--border); background: var(--bg-card);
     color: var(--ink);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: var(--shadow);
-    font-size: 20px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; box-shadow: var(--shadow);
+    font-size: 20px; flex-shrink: 0;
+    transition: transform 0.12s;
   }
-
   .icon-btn:active { transform: scale(0.92); }
 
   .progress-track {
-    flex: 1;
-    height: 6px;
-    background: var(--bg-soft);
-    border-radius: 3px;
-    margin: 0 16px;
-    overflow: hidden;
-    position: relative;
+    flex: 1; height: 6px; background: var(--bg-soft);
+    border-radius: 3px; overflow: hidden;
   }
-
   .progress-fill {
-    height: 100%;
-    background: var(--accent);
+    height: 100%; background: var(--accent);
     border-radius: 3px;
     transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     width: 0%;
   }
-
   .progress-label {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ink-soft);
-    white-space: nowrap;
+    font-size: 13px; font-weight: 700;
+    color: var(--ink-soft); white-space: nowrap;
+    min-width: 32px; text-align: right;
   }
 
-  /* Exercise content */
   .exo-content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    padding: 10px 4px;
+    flex: 1; display: flex; flex-direction: column;
+    padding: 4px 0;
   }
-
   .exo-num-label {
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent-dark);
-    margin-bottom: 10px;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent-dark); margin-bottom: 8px;
   }
-
+  .exo-title-row {
+    display: flex; align-items: flex-start;
+    justify-content: space-between; gap: 12px;
+    margin-bottom: 20px;
+  }
   .exo-name {
     font-family: 'Fraunces', serif;
-    font-size: 32px;
-    font-weight: 500;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    margin-bottom: 20px;
-    color: var(--ink);
+    font-size: clamp(28px, 8vw, 34px);
+    font-weight: 500; line-height: 1.05;
+    letter-spacing: -0.02em; color: var(--ink); flex: 1;
   }
-
-  .exo-visual {
-    aspect-ratio: 1;
-    max-height: 240px;
-    margin: 0 auto 24px;
-    background: var(--card);
-    border-radius: var(--radius);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: var(--shadow);
-    width: 100%;
-    max-width: 280px;
-    padding: 20px;
-    position: relative;
-    overflow: hidden;
+  .why-btn {
+    flex-shrink: 0; width: 38px; height: 38px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+    background: transparent; color: var(--accent-dark);
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 500; font-style: italic;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; margin-top: 2px;
   }
+  .why-btn:active { transform: scale(0.9); background: var(--accent-tint); }
 
-  .exo-visual svg {
-    width: 100%;
-    height: 100%;
+  .timer-hero {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 20px 0 24px; flex: 1; min-height: 0;
   }
-
-  /* Timer */
-  .timer-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-bottom: 24px;
-  }
-
   .timer-ring {
     position: relative;
-    width: 180px;
-    height: 180px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: min(260px, 62vw);
+    aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
   }
-
   .timer-ring svg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
     transform: rotate(-90deg);
   }
-
   .timer-ring circle.bg {
-    fill: none;
-    stroke: var(--bg-soft);
-    stroke-width: 8;
+    fill: none; stroke: var(--bg-soft); stroke-width: 6;
   }
-
   .timer-ring circle.progress {
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 8;
-    stroke-linecap: round;
+    fill: none; stroke: var(--accent);
+    stroke-width: 6; stroke-linecap: round;
     transition: stroke-dashoffset 1s linear;
   }
-
+  .timer-ring::before {
+    content: ""; position: absolute; inset: 14px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .timer-center {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 2px;
+  }
   .timer-text {
     font-family: 'Fraunces', serif;
-    font-size: 54px;
-    font-weight: 500;
-    color: var(--ink);
-    letter-spacing: -0.02em;
-    position: relative;
-    z-index: 1;
+    font-size: clamp(60px, 16vw, 80px);
+    font-weight: 500; color: var(--ink);
+    letter-spacing: -0.04em; line-height: 1;
   }
-
-  .timer-subtext {
-    font-size: 14px;
+  .timer-text.ready { color: var(--ink-mute); opacity: 0.5; }
+  .timer-text.finished {
+    color: var(--accent);
+    font-size: clamp(70px, 18vw, 90px);
+  }
+  .timer-unit {
+    font-size: 13px; font-weight: 600;
     color: var(--ink-soft);
-    font-weight: 500;
-    margin-top: 8px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-top: -4px;
   }
+  .timer-label {
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px; font-weight: 600;
+    color: var(--ink-soft);
+    margin-top: 4px; letter-spacing: 0.02em;
+  }
+  .timer-label.finished { color: var(--accent); font-weight: 700; }
 
-  /* Instructions box */
   .exo-tip {
-    background: var(--accent-soft);
+    background: var(--accent-tint);
     border-radius: var(--radius-sm);
     padding: 14px 16px;
-    font-size: 14px;
-    line-height: 1.45;
-    color: var(--accent-dark);
-    margin-bottom: 20px;
+    font-size: 14px; line-height: 1.5;
+    color: var(--ink); margin-bottom: 16px;
+    border: 1px solid var(--accent-soft);
   }
 
-  .exo-tip strong {
-    font-weight: 700;
-  }
-
-  /* Controls */
-  .controls {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    padding-top: 8px;
-    margin-top: auto;
-  }
-
+  .controls { display: flex; flex-direction: column; gap: 10px; }
+  .controls-row { display: flex; gap: 10px; align-items: center; }
   .control-btn {
-    height: 60px;
-    border: none;
-    border-radius: 100px;
+    height: 58px; border: none; border-radius: 100px;
     cursor: pointer;
     font-family: 'Manrope', sans-serif;
-    font-weight: 700;
-    font-size: 15px;
-    transition: transform 0.15s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    font-weight: 700; font-size: 15px;
+    transition: transform 0.12s, background 0.2s;
+    display: flex; align-items: center; justify-content: center;
+    gap: 8px;
   }
-
-  .control-btn:active { transform: scale(0.96); }
-
+  .control-btn:active { transform: scale(0.97); }
   .btn-secondary {
-    width: 60px;
-    background: var(--card);
-    color: var(--ink);
+    width: 58px; background: var(--bg-card); color: var(--ink);
+    border: 1px solid var(--border);
     box-shadow: var(--shadow);
-    font-size: 22px;
-    flex-shrink: 0;
+    font-size: 22px; font-weight: 400; flex-shrink: 0;
   }
-
   .btn-primary {
-    flex: 1;
-    background: var(--accent-dark);
-    color: white;
-    letter-spacing: 0.02em;
-    box-shadow: 0 4px 12px rgba(74, 107, 78, 0.25);
+    flex: 1; background: var(--accent-dark);
+    color: white; letter-spacing: 0.01em;
+    box-shadow: 0 4px 14px rgba(74, 107, 78, 0.3);
   }
-
+  @media (prefers-color-scheme: dark) { .btn-primary { color: var(--bg); } }
   .btn-primary.paused {
     background: var(--warm);
-    box-shadow: 0 4px 12px rgba(199, 141, 94, 0.25);
+    box-shadow: 0 4px 14px rgba(199, 141, 94, 0.3);
+  }
+  .btn-primary.done { background: var(--accent); }
+  .btn-listen {
+    width: 100%; height: 52px;
+    background: var(--bg-card); color: var(--accent-dark);
+    border: 1.5px solid var(--accent-soft);
+    box-shadow: var(--shadow);
+  }
+  .btn-listen.speaking {
+    background: var(--accent-tint);
+    border-color: var(--accent);
   }
 
-  /* ============ DONE SCREEN ============ */
+  /* ============ DONE ============ */
   .done {
-    align-items: center;
-    justify-content: center;
-    padding: 40px 24px;
+    align-items: center; justify-content: center;
+    padding: 40px 24px calc(40px + var(--safe-bottom));
     text-align: center;
   }
-
   .done-icon {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    background: var(--accent-soft);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 28px;
+    width: 110px; height: 110px; border-radius: 50%;
+    background: var(--accent-tint);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px;
     animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 2px solid var(--accent-soft);
   }
-
-  .done-icon svg {
-    width: 60px;
-    height: 60px;
-    color: var(--accent-dark);
-  }
-
+  .done-icon svg { width: 54px; height: 54px; color: var(--accent-dark); }
   @keyframes popIn {
     from { transform: scale(0); opacity: 0; }
     to { transform: scale(1); opacity: 1; }
   }
-
   .done-title {
     font-family: 'Fraunces', serif;
-    font-size: 36px;
-    font-weight: 500;
-    line-height: 1.1;
+    font-size: clamp(32px, 9vw, 42px);
+    font-weight: 500; line-height: 1.05;
     letter-spacing: -0.02em;
-    margin-bottom: 12px;
+    margin-bottom: 12px; color: var(--ink);
   }
-
+  .done-title em { font-style: italic; color: var(--accent-dark); }
   .done-subtitle {
-    font-size: 16px;
-    color: var(--ink-soft);
-    margin-bottom: 32px;
-    max-width: 300px;
-    line-height: 1.5;
+    font-size: 16px; color: var(--ink-soft);
+    margin-bottom: 28px; max-width: 300px; line-height: 1.5;
   }
-
   .done-stat {
-    background: var(--card);
-    border-radius: var(--radius);
-    padding: 20px 28px;
-    margin-bottom: 28px;
-    box-shadow: var(--shadow);
+    background: var(--bg-card); border-radius: var(--radius);
+    padding: 22px 32px; margin-bottom: 28px;
+    box-shadow: var(--shadow); border: 1px solid var(--border);
   }
-
   .done-stat-value {
     font-family: 'Fraunces', serif;
-    font-size: 48px;
-    font-weight: 500;
-    color: var(--accent-dark);
-    line-height: 1;
+    font-size: 54px; font-weight: 500;
+    color: var(--accent-dark); line-height: 1;
   }
-
   .done-stat-label {
-    font-size: 13px;
-    color: var(--ink-soft);
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    margin-top: 4px;
-    text-transform: uppercase;
+    font-size: 12px; color: var(--ink-soft);
+    font-weight: 600; letter-spacing: 0.08em;
+    margin-top: 4px; text-transform: uppercase;
   }
-
   .done-btn {
-    width: 100%;
-    max-width: 320px;
-    padding: 18px;
-    border: none;
-    background: var(--accent-dark);
-    color: white;
+    width: 100%; max-width: 320px; padding: 17px;
+    border: none; background: var(--accent-dark); color: white;
     border-radius: 100px;
     font-family: 'Manrope', sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
+    font-size: 16px; font-weight: 700; cursor: pointer;
   }
-
+  @media (prefers-color-scheme: dark) { .done-btn { color: var(--bg); } }
   .done-btn:active { transform: scale(0.98); }
 
-  /* ============ INFO SCREEN ============ */
-  .info {
-    padding: 20px 24px 40px;
-  }
-
+  /* ============ INFO ============ */
+  .info { padding: 12px 20px calc(40px + var(--safe-bottom)); }
   .info-header {
-    display: flex;
-    align-items: center;
-    gap: 14px;
+    display: flex; align-items: center; gap: 14px;
     margin-bottom: 24px;
   }
-
   .info-title {
     font-family: 'Fraunces', serif;
-    font-size: 24px;
-    font-weight: 500;
-    letter-spacing: -0.01em;
+    font-size: 26px; font-weight: 500;
+    letter-spacing: -0.015em; color: var(--ink);
   }
-
   .info-section {
-    background: var(--card);
-    border-radius: var(--radius);
-    padding: 20px;
-    margin-bottom: 14px;
-    box-shadow: var(--shadow);
+    background: var(--bg-card); border-radius: var(--radius);
+    padding: 20px; margin-bottom: 12px;
+    box-shadow: var(--shadow); border: 1px solid var(--border);
   }
-
   .info-section h3 {
     font-family: 'Fraunces', serif;
-    font-size: 18px;
-    font-weight: 500;
-    margin-bottom: 8px;
-    color: var(--ink);
+    font-size: 19px; font-weight: 500;
+    margin-bottom: 8px; color: var(--ink);
+    letter-spacing: -0.01em;
   }
-
   .info-section p {
-    font-size: 15px;
-    line-height: 1.55;
+    font-size: 15px; line-height: 1.55;
     color: var(--ink-soft);
   }
-
-  .info-section strong { color: var(--ink); font-weight: 600; }
+  .info-section strong { color: var(--ink); font-weight: 700; }
 
   .toggle-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    display: flex; align-items: center; justify-content: space-between;
     padding: 14px 18px;
-    background: var(--card);
+    background: var(--bg-card);
     border-radius: var(--radius-sm);
-    margin-bottom: 10px;
-    box-shadow: var(--shadow);
+    margin-bottom: 8px;
+    box-shadow: var(--shadow); border: 1px solid var(--border);
+    cursor: pointer; transition: transform 0.12s;
   }
-
+  .toggle-row:active { transform: scale(0.98); }
   .toggle-row .label {
-    font-size: 15px;
-    font-weight: 500;
+    font-size: 15px; font-weight: 600; color: var(--ink);
   }
-
   .switch {
-    position: relative;
-    width: 52px;
-    height: 30px;
-    background: var(--bg-soft);
-    border-radius: 100px;
-    cursor: pointer;
-    transition: background 0.2s;
+    position: relative; width: 50px; height: 30px;
+    background: var(--bg-soft); border-radius: 100px;
+    cursor: pointer; transition: background 0.2s;
+    flex-shrink: 0;
   }
-
   .switch.on { background: var(--accent); }
-
   .switch::after {
-    content: "";
-    position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 24px;
-    height: 24px;
-    background: white;
-    border-radius: 50%;
+    content: ""; position: absolute;
+    top: 3px; left: 3px; width: 24px; height: 24px;
+    background: white; border-radius: 50%;
     transition: transform 0.2s;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+  }
+  .switch.on::after { transform: translateX(20px); }
+
+  .info-footnote {
+    margin-top: 24px; text-align: center;
+    font-size: 12px; color: var(--ink-mute);
+    line-height: 1.5; padding: 0 8px;
   }
 
-  .switch.on::after { transform: translateX(22px); }
-
-  /* Fade-in animation between exercises */
-  .fade-in {
-    animation: fadeIn 0.4s ease-out;
+  /* ============ MODAL ============ */
+  .modal-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 100; display: none;
+    align-items: flex-end; justify-content: center;
+    animation: fadeBackdrop 0.25s ease-out;
   }
+  .modal-backdrop.active { display: flex; }
+  @keyframes fadeBackdrop { from { opacity: 0; } to { opacity: 1; } }
+  .modal {
+    background: var(--bg); width: 100%; max-width: 500px;
+    border-radius: 28px 28px 0 0;
+    padding: 16px 24px 32px;
+    padding-bottom: calc(32px + var(--safe-bottom));
+    max-height: 85vh; overflow-y: auto;
+    animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    border-top: 1px solid var(--border);
+  }
+  @keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  .modal-handle {
+    width: 40px; height: 4px;
+    background: var(--bg-soft); border-radius: 2px;
+    margin: 0 auto 20px;
+  }
+  .modal-label {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent-dark); margin-bottom: 8px;
+  }
+  .modal-title {
+    font-family: 'Fraunces', serif;
+    font-size: 26px; font-weight: 500;
+    letter-spacing: -0.015em;
+    margin-bottom: 18px; line-height: 1.15; color: var(--ink);
+  }
+  .modal-body {
+    font-size: 16px; line-height: 1.6;
+    color: var(--ink); margin-bottom: 24px;
+  }
+  .modal-close {
+    width: 100%; padding: 15px; border: none;
+    background: var(--accent-dark); color: white;
+    border-radius: 100px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+  }
+  @media (prefers-color-scheme: dark) { .modal-close { color: var(--bg); } }
+  .modal-close:active { transform: scale(0.98); }
 
+  .fade-in { animation: fadeIn 0.4s ease-out; }
   @keyframes fadeIn {
     from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* Breath hint during rest */
-  .rest-breath {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    padding: 40px 0;
-  }
-
-  .breath-circle {
-    width: 160px;
-    height: 160px;
-    border-radius: 50%;
-    background: var(--accent-soft);
-    animation: breath 8s ease-in-out infinite;
-  }
-
-  @keyframes breath {
-    0%, 100% { transform: scale(0.8); background: var(--accent-soft); }
-    50% { transform: scale(1); background: var(--accent); }
-  }
-
-  .breath-text {
-    font-family: 'Fraunces', serif;
-    font-size: 22px;
-    color: var(--ink);
-    font-style: italic;
+  /* iPhones plus petits */
+  @media (max-height: 700px) {
+    .timer-ring { width: min(210px, 55vw); }
+    .timer-text { font-size: clamp(52px, 14vw, 68px); }
+    .exo-tip { padding: 10px 14px; font-size: 13px; }
+    .session-card { padding: 20px 20px 18px; }
+    .session-title { font-size: 24px; margin-bottom: 14px; }
+    .home-header { margin-bottom: 20px; margin-top: 8px; }
   }
 </style>
 </head>
 <body>
 <div class="app">
 
-  <!-- ============ HOME SCREEN ============ -->
+  <!-- HOME -->
   <div class="screen home active" id="screen-home">
     <div class="home">
       <div class="home-header">
@@ -789,37 +623,35 @@
         <div class="session-title">7 exercices, corps entier</div>
         <div class="session-meta">
           <div class="session-meta-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             10 minutes
           </div>
           <div class="session-meta-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 21V9"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>
             Sur tapis
           </div>
         </div>
         <button class="start-btn" onclick="startSession()">Commencer la séance</button>
       </div>
 
-      <div class="preview-title">Les exercices</div>
+      <div class="section-title">Les exercices</div>
       <div class="preview-list" id="preview-list"></div>
 
-      <div style="margin-top: 20px;">
-        <button class="toggle-row" onclick="showInfo()" style="width: 100%; border: none; text-align: left; cursor: pointer;">
-          <div>
-            <div style="font-size: 15px; font-weight: 600; margin-bottom: 2px;">À propos du programme</div>
-            <div style="font-size: 13px; color: var(--ink-soft);">Pourquoi ces exercices, réglages voix…</div>
-          </div>
-          <span style="color: var(--ink-soft); font-size: 22px;">›</span>
-        </button>
-      </div>
+      <button class="about-btn" onclick="showInfo()">
+        <div>
+          <div class="about-btn-title">À propos du programme</div>
+          <div class="about-btn-sub">Pourquoi ces exercices, réglages</div>
+        </div>
+        <span style="color: var(--ink-mute); font-size: 22px; font-weight: 300;">›</span>
+      </button>
     </div>
   </div>
 
-  <!-- ============ SESSION SCREEN ============ -->
+  <!-- SESSION -->
   <div class="screen session" id="screen-session">
     <div class="session-header">
       <button class="icon-btn" onclick="quitSession()" aria-label="Quitter">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
       <div class="progress-track">
         <div class="progress-fill" id="progress-fill"></div>
@@ -827,23 +659,27 @@
       <div class="progress-label" id="progress-label">1/7</div>
     </div>
 
-    <div class="exo-content" id="exo-content">
-      <!-- Rempli par JS -->
-    </div>
+    <div class="exo-content" id="exo-content"></div>
 
     <div class="controls">
-      <button class="control-btn btn-secondary" onclick="prevExercise()" aria-label="Précédent">‹</button>
-      <button class="control-btn btn-primary" id="pause-btn" onclick="togglePause()">Pause</button>
-      <button class="control-btn btn-secondary" onclick="nextExercise()" aria-label="Suivant">›</button>
+      <button class="control-btn btn-listen" id="listen-btn" onclick="listenInstructions()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <span id="listen-label">Écouter les instructions</span>
+      </button>
+      <div class="controls-row">
+        <button class="control-btn btn-secondary" onclick="prevExercise()" aria-label="Précédent">‹</button>
+        <button class="control-btn btn-primary" id="main-btn" onclick="mainAction()">Démarrer</button>
+        <button class="control-btn btn-secondary" onclick="nextExercise()" aria-label="Suivant">›</button>
+      </div>
     </div>
   </div>
 
-  <!-- ============ DONE SCREEN ============ -->
+  <!-- DONE -->
   <div class="screen done" id="screen-done">
     <div class="done-icon">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
     </div>
-    <h2 class="done-title">Séance terminée</h2>
+    <h2 class="done-title">Séance <em>terminée</em></h2>
     <p class="done-subtitle">Bravo. Le corps et l'esprit te remercient. Prends une gorgée d'eau et continue ta journée.</p>
     <div class="done-stat">
       <div class="done-stat-value" id="done-streak">1</div>
@@ -852,11 +688,11 @@
     <button class="done-btn" onclick="backHome()">Retour à l'accueil</button>
   </div>
 
-  <!-- ============ INFO SCREEN ============ -->
+  <!-- INFO -->
   <div class="screen info" id="screen-info">
     <div class="info-header">
       <button class="icon-btn" onclick="backHome()" aria-label="Retour">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
       </button>
       <div class="info-title">À propos</div>
     </div>
@@ -873,254 +709,105 @@
 
     <div class="info-section">
       <h3>Règles d'or</h3>
-      <p>• <strong>Lentement</strong>, jamais d'à-coups<br>
-      • <strong>Respiration libre</strong>, ne jamais bloquer<br>
-      • <strong>Ça tire, ça ne fait pas mal</strong><br>
-      • En cas de vertige : fermer les yeux, respirer lentement</p>
+      <p><strong>Lentement</strong>, jamais d'à-coups.<br><strong>Respiration libre</strong>, ne jamais bloquer.<br><strong>Ça tire, ça ne fait pas mal.</strong><br>En cas de vertige : fermer les yeux, respirer lentement, attendre.</p>
     </div>
 
-    <div style="margin-top: 20px;">
+    <div style="margin-top: 18px;">
       <div class="toggle-row" onclick="toggleVoice()">
         <div class="label">Voix guide</div>
         <div class="switch on" id="voice-switch"></div>
       </div>
       <div class="toggle-row" onclick="resetWeek()">
         <div class="label">Réinitialiser la semaine</div>
-        <span style="color: var(--ink-soft);">›</span>
+        <span style="color: var(--ink-mute); font-size: 20px; font-weight: 300;">›</span>
       </div>
     </div>
 
-    <div style="margin-top: 30px; text-align: center; font-size: 12px; color: var(--ink-soft);">
+    <div class="info-footnote">
       Cette application est un accompagnement et ne remplace pas un avis médical.<br>En cas de doute, consulter un médecin, un ORL ou un kinésithérapeute.
+    </div>
+  </div>
+
+  <!-- MODAL WHY -->
+  <div class="modal-backdrop" id="why-modal" onclick="closeWhy(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-handle"></div>
+      <div class="modal-label">À quoi ça sert</div>
+      <h3 class="modal-title" id="why-title"></h3>
+      <div class="modal-body" id="why-body"></div>
+      <button class="modal-close" onclick="closeWhy()">J'ai compris</button>
     </div>
   </div>
 
 </div>
 
 <script>
-// ============ ILLUSTRATIONS ============ 
-// Personnages SVG simples style ligne, position sur tapis
-const SVG = {
-  // 1. Étirement trapèze supérieur (assise jambes croisées, main sur tête)
-  trapeze: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-    <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4E0D3"/><stop offset="1" stop-color="#EAE3D7"/></linearGradient></defs>
-    <rect x="10" y="155" width="180" height="20" rx="6" fill="url(#g1)"/>
-    <!-- corps assis jambes croisées -->
-    <g stroke="#4A6B4E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-      <!-- jambes croisées en losange -->
-      <path d="M 70 155 Q 85 140 100 145 Q 115 140 130 155"/>
-      <path d="M 75 155 L 100 140 L 125 155"/>
-      <!-- torse incliné à gauche -->
-      <path d="M 100 140 L 92 105 L 86 85"/>
-      <!-- tête inclinée à gauche -->
-      <circle cx="78" cy="72" r="14" fill="#F4EFE8"/>
-      <!-- bras gauche par-dessus la tête -->
-      <path d="M 92 92 Q 65 55 78 62" stroke-width="3"/>
-      <!-- bras droit tendu vers le bas -->
-      <path d="M 108 92 L 125 130"/>
-      <!-- flèche montrant l'étirement -->
-      <path d="M 70 100 Q 55 95 50 85" stroke="#C78D5E" stroke-width="2" stroke-dasharray="3 3"/>
-    </g>
-  </svg>`,
-
-  // 2. Rétraction cervicale / double menton (allongée sur le dos)
-  chin: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-    <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4E0D3"/><stop offset="1" stop-color="#EAE3D7"/></linearGradient></defs>
-    <rect x="10" y="110" width="180" height="70" rx="8" fill="url(#g2)"/>
-    <g stroke="#4A6B4E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-      <!-- personne allongée sur le dos, tête à gauche -->
-      <circle cx="45" cy="125" r="13" fill="#F4EFE8"/>
-      <!-- cou + torse horizontal -->
-      <path d="M 58 125 L 68 125 L 68 115 L 140 115 L 140 130 L 68 130"/>
-      <!-- jambes -->
-      <path d="M 140 120 L 175 120 M 140 125 L 175 128"/>
-      <!-- flèche double menton : rétraction vers l'arrière -->
-      <path d="M 36 118 L 28 118" stroke="#C78D5E" stroke-width="2.5"/>
-      <path d="M 30 114 L 25 118 L 30 122" stroke="#C78D5E" stroke-width="2.5"/>
-    </g>
-  </svg>`,
-
-  // 3. Rotations de la tête (allongée, tête qui tourne)
-  rotate: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-    <defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4E0D3"/><stop offset="1" stop-color="#EAE3D7"/></linearGradient></defs>
-    <rect x="10" y="110" width="180" height="70" rx="8" fill="url(#g3)"/>
-    <g stroke="#4A6B4E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-      <!-- personne allongée -->
-      <circle cx="45" cy="125" r="13" fill="#F4EFE8"/>
-      <!-- petit nez qui indique orientation -->
-      <circle cx="42" cy="121" r="1.5" fill="#4A6B4E"/>
-      <path d="M 58 125 L 68 125 L 68 115 L 140 115 L 140 130 L 68 130"/>
-      <path d="M 140 120 L 175 120 M 140 125 L 175 128"/>
-      <!-- arc de rotation -->
-      <path d="M 30 108 Q 45 98 60 108" stroke="#C78D5E" stroke-width="2" stroke-dasharray="3 3"/>
-      <path d="M 30 142 Q 45 152 60 142" stroke="#C78D5E" stroke-width="2" stroke-dasharray="3 3"/>
-    </g>
-  </svg>`,
-
-  // 4. Posture enfant / balasana (à genoux, front au sol)
-  child: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-    <defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4E0D3"/><stop offset="1" stop-color="#EAE3D7"/></linearGradient></defs>
-    <rect x="10" y="140" width="180" height="30" rx="6" fill="url(#g4)"/>
-    <g stroke="#4A6B4E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-      <!-- posture enfant : cul sur talons, front au sol, bras étendus devant -->
-      <!-- jambes repliées sous le corps -->
-      <path d="M 150 140 Q 155 125 140 120 Q 115 118 100 125"/>
-      <!-- dos courbé -->
-      <path d="M 100 125 Q 70 125 55 135"/>
-      <!-- tête au sol -->
-      <circle cx="50" cy="140" r="11" fill="#F4EFE8"/>
-      <!-- bras étendus devant -->
-      <path d="M 48 135 L 25 140 M 52 137 L 28 145"/>
-    </g>
-  </svg>`,
-
-  // 5. Pigeon / figure 4 couché (allongée sur le dos, cheville sur genou)
-  pigeon: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-    <defs><linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4E0D3"/><stop offset="1" stop-color="#EAE3D7"/></linearGradient></defs>
-    <rect x="10" y="130" width="180" height="50" rx="8" fill="url(#g5)"/>
-    <g stroke="#4A6B4E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-      <!-- personne allongée sur le dos, figure 4 -->
-      <circle cx="35" cy="135" r="11" fill="#F4EFE8"/>
-      <!-- torse -->
-      <path d="M 46 135 L 95 135"/>
-      <!-- jambe gauche pliée vers la poitrine -->
-      <path d="M 95 135 L 115 115 L 135 120"/>
-      <!-- jambe droite en figure 4 : cheville sur genou gauche -->
-      <path d="M 115 115 L 95 105 L 85 90"/>
-      <!-- mains qui attrapent -->
-      <circle cx="125" cy="120" r="3" fill="#4A6B4E"/>
-      <circle cx="110" cy="108" r="3" fill="#4A6B4E"/>
-    </g>
-  </svg>`,
-
-  // 6. Étirement dos pap.on / pieds joints (assis en tailleur, pieds joints)
-  butterfly: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-    <defs><linearGradient id="g6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4E0D3"/><stop offset="1" stop-color="#EAE3D7"/></linearGradient></defs>
-    <rect x="10" y="155" width="180" height="20" rx="6" fill="url(#g6)"/>
-    <g stroke="#4A6B4E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-      <!-- jambes en papillon (losange) : genoux écartés, pieds joints -->
-      <path d="M 65 155 Q 80 135 100 150"/>
-      <path d="M 135 155 Q 120 135 100 150"/>
-      <path d="M 65 155 L 135 155"/>
-      <!-- torse légèrement penché en avant -->
-      <path d="M 100 150 L 100 110 L 95 90"/>
-      <!-- tête -->
-      <circle cx="92" cy="78" r="12" fill="#F4EFE8"/>
-      <!-- bras qui tiennent les pieds -->
-      <path d="M 100 110 Q 115 125 125 140"/>
-      <path d="M 100 110 Q 85 125 75 140"/>
-    </g>
-  </svg>`,
-
-  // 7. Fixation visuelle avec pouce (assise, pouce tendu devant)
-  gaze: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-    <defs><linearGradient id="g7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4E0D3"/><stop offset="1" stop-color="#EAE3D7"/></linearGradient></defs>
-    <rect x="10" y="155" width="180" height="20" rx="6" fill="url(#g7)"/>
-    <g stroke="#4A6B4E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-      <!-- personne assise jambes croisées -->
-      <path d="M 50 155 Q 65 140 80 145 Q 95 140 110 155"/>
-      <path d="M 55 155 L 80 140 L 105 155"/>
-      <!-- torse droit -->
-      <path d="M 80 140 L 80 90"/>
-      <!-- tête -->
-      <circle cx="80" cy="78" r="13" fill="#F4EFE8"/>
-      <!-- nez -->
-      <circle cx="88" cy="77" r="1.5" fill="#4A6B4E"/>
-      <!-- bras tendu en avant -->
-      <path d="M 80 100 L 150 95"/>
-      <!-- main/pouce -->
-      <circle cx="155" cy="95" r="7" fill="#F4EFE8"/>
-      <path d="M 160 88 L 160 78" stroke-width="3"/>
-      <!-- ligne du regard (yeux vers le pouce) -->
-      <path d="M 92 75 L 150 90" stroke="#C78D5E" stroke-width="1.5" stroke-dasharray="2 2"/>
-      <!-- flèches rotation tête -->
-      <path d="M 65 65 Q 80 55 95 65" stroke="#C78D5E" stroke-width="2"/>
-      <path d="M 93 63 L 95 65 L 93 68" stroke="#C78D5E" stroke-width="2"/>
-      <path d="M 67 68 L 65 65 L 67 63" stroke="#C78D5E" stroke-width="2"/>
-    </g>
-  </svg>`
-};
-
-// ============ EXERCICES (adaptés au tapis) ============ 
 const EXERCISES = [
   {
     name: "Étirement du trapèze",
     voice: "Étirement du trapèze. Assise en tailleur. Main droite au sol. Amène la main gauche sur le côté droit de la tête et incline doucement vers l'épaule gauche.",
-    tip: "Assise en tailleur, incline la tête doucement vers l'épaule gauche, main gauche sur la tempe.",
-    duration: 30,
-    sides: 2, // left + right
-    svg: SVG.trapeze,
+    tip: "Assise en tailleur. Incline la tête doucement vers l'épaule gauche, main gauche sur la tempe.",
+    why: "Le trapèze supérieur est le gros muscle qui part de la base du crâne et descend vers l'épaule. Quand il est contracté (stress, écran, mauvaise posture), il tire la tête vers le haut et bloque la nuque. Le détendre soulage directement la sensation de tension cervicale et réduit les maux de tête associés.",
+    duration: 30, sides: 2,
     sideLabels: ["Côté droit", "Côté gauche"]
   },
   {
     name: "Rétraction cervicale",
     voice: "Rétraction cervicale. Allongée sur le dos, tête au sol. Rentre doucement le menton comme pour faire un double menton, sans lever la tête.",
     tip: "Allongée sur le dos. Rentre le menton sans lever la tête. Tiens 5 secondes, relâche, répète.",
-    duration: 60,
-    sides: 1,
-    svg: SVG.chin,
+    why: "C'est l'exercice le plus important pour tes vertiges. Il cible les muscles sous-occipitaux (à la base du crâne), ultra riches en capteurs de position qui renseignent le cerveau sur où se trouve la tête. Quand ils sont tendus, ils envoient des infos brouillées au cerveau — c'est une cause majeure des vertiges cervicogéniques. C'est l'exercice le plus recommandé en kinésithérapie pour ce type de problème.",
+    duration: 60, sides: 1,
     sideLabels: ["Répéter 12 fois"]
   },
   {
     name: "Rotations de la tête",
     voice: "Rotations lentes. Toujours allongée. Tourne doucement la tête vers la droite, reviens au centre, puis vers la gauche. Très lentement.",
     tip: "Allongée sur le dos. Tourne la tête lentement à droite, centre, gauche.",
-    duration: 60,
-    sides: 1,
-    svg: SVG.rotate,
+    why: "Récupère la mobilité en rotation (souvent limitée en cas de cervicalgie) et fait travailler les capteurs proprioceptifs cervicaux. En position allongée, le cou est déchargé du poids de la tête, donc l'exercice est plus doux que debout et plus sûr si tu as des vertiges.",
+    duration: 60, sides: 1,
     sideLabels: ["8 rotations par côté"]
   },
   {
     name: "Posture de l'enfant",
     voice: "Posture de l'enfant. À genoux, fesses sur les talons. Descends le front vers le tapis et étends les bras devant toi. Respire profondément.",
     tip: "À genoux, fesses sur les talons, front au sol, bras étendus devant. Étire tout le dos.",
-    duration: 90,
-    sides: 1,
-    svg: SVG.child,
+    why: "Étire toute la colonne vertébrale, les épaules et le bas du dos en même temps. Une colonne raide en bas impose plus de travail au cou en haut — en relâchant tout le dos, on soulage mécaniquement le cou. C'est aussi une posture très apaisante qui active le système nerveux parasympathique.",
+    duration: 90, sides: 1,
     sideLabels: ["Respire profondément"]
   },
   {
     name: "Figure 4 allongée",
     voice: "Figure 4. Allongée sur le dos. Cheville droite sur le genou gauche. Passe les mains derrière la cuisse gauche et ramène-la vers toi. Étirement de la hanche droite.",
     tip: "Allongée. Cheville droite sur genou gauche, ramène la cuisse gauche vers toi.",
-    duration: 45,
-    sides: 2,
-    svg: SVG.pigeon,
+    why: "Les hanches raides basculent le bassin et déséquilibrent toute la chaîne posturale jusqu'au cou. Des hanches souples = une meilleure posture assise et debout = moins de tensions cervicales en cascade. Cet étirement cible le piriforme et les fessiers.",
+    duration: 45, sides: 2,
     sideLabels: ["Côté droit", "Côté gauche"]
   },
   {
     name: "Papillon assis",
     voice: "Papillon. Assise, plantes de pieds jointes, genoux écartés. Tiens tes pieds et penche-toi doucement en avant à partir des hanches.",
     tip: "Assise, pieds joints, genoux écartés. Penche-toi en avant à partir des hanches.",
-    duration: 60,
-    sides: 1,
-    svg: SVG.butterfly,
-    sideLabels: ["Étirement hanches + dos"]
+    why: "Ouvre les hanches dans l'autre sens (intérieur des cuisses, adducteurs) et étire doucement le bas du dos. Combiné au pigeon, il rend les hanches complètement libres dans toutes les directions, ce qui améliore la posture globale.",
+    duration: 60, sides: 1,
+    sideLabels: ["Hanches et dos"]
   },
   {
-    name: "Fixation visuelle",
-    voice: "Exercice de coordination. Assise, tends ton pouce devant toi à bout de bras. Fixe le pouce des yeux. Tourne lentement la tête de gauche à droite en gardant les yeux sur le pouce.",
-    tip: "Fixe ton pouce des yeux. Tourne la tête gauche-droite sans lâcher le regard du pouce.",
-    duration: 60,
-    sides: 2,
-    svg: SVG.gaze,
-    sideLabels: ["Horizontal (non)", "Vertical (oui)"]
+    name: "Torsion allongée",
+    voice: "Torsion allongée. Allongée sur le dos. Ramène le genou droit vers la poitrine, puis laisse-le tomber doucement vers la gauche en tournant la colonne. Les épaules restent au sol. Tourne la tête vers la droite. Respire profondément.",
+    tip: "Allongée sur le dos. Genou droit qui tombe vers la gauche, tête tournée à droite. Épaules au sol.",
+    why: "C'est un étirement complet extrêmement efficace : il ouvre la cage thoracique, étire les muscles du milieu et du bas du dos, relâche les hanches et mobilise en douceur toute la colonne vertébrale en rotation. La rotation de la colonne est un mouvement essentiel souvent oublié. En gardant les épaules au sol, on étire aussi les pectoraux et les muscles des épaules — une zone généralement contractée chez les personnes qui ont une cervicalgie (posture voûtée). C'est aussi l'un des exercices les plus apaisants pour terminer une séance : il détend le système nerveux et prépare au retour au calme.",
+    duration: 60, sides: 2,
+    sideLabels: ["Côté gauche", "Côté droit"]
   }
 ];
 
-// ============ ÉTAT ============ 
 let state = {
-  currentExo: 0,
-  currentSide: 0, // 0, 1 for double-sided
-  timeLeft: 0,
-  totalTime: 0,
-  isPaused: false,
-  timerInterval: null,
-  voiceEnabled: true,
-  done: {} // ISO date strings where session was done
+  currentExo: 0, currentSide: 0,
+  timeLeft: 0, totalTime: 0,
+  phase: 'ready', timerInterval: null,
+  voiceEnabled: true, done: {}
 };
 
-// Load from localStorage
 function loadState() {
   try {
     const saved = localStorage.getItem('etirements-state');
@@ -1134,18 +821,16 @@ function loadState() {
 function saveState() {
   try {
     localStorage.setItem('etirements-state', JSON.stringify({
-      voiceEnabled: state.voiceEnabled,
-      done: state.done
+      voiceEnabled: state.voiceEnabled, done: state.done
     }));
   } catch(e) {}
 }
 
-// ============ VOIX ============ 
 let frenchVoice = null;
 function loadVoice() {
   const voices = speechSynthesis.getVoices();
-  frenchVoice = voices.find(v => v.lang.startsWith('fr') && v.name.toLowerCase().includes('amelie'))
-             || voices.find(v => v.lang.startsWith('fr') && v.name.toLowerCase().includes('thomas'))
+  frenchVoice = voices.find(v => v.lang.startsWith('fr') && /amelie|audrey/i.test(v.name))
+             || voices.find(v => v.lang.startsWith('fr') && /thomas/i.test(v.name))
              || voices.find(v => v.lang.startsWith('fr-FR'))
              || voices.find(v => v.lang.startsWith('fr'));
 }
@@ -1153,48 +838,38 @@ if ('speechSynthesis' in window) {
   loadVoice();
   speechSynthesis.onvoiceschanged = loadVoice;
 }
-function speak(text) {
-  if (!state.voiceEnabled || !('speechSynthesis' in window)) return;
+function speak(text, onEnd) {
+  if (!state.voiceEnabled || !('speechSynthesis' in window)) {
+    if (onEnd) onEnd();
+    return;
+  }
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = 'fr-FR';
   if (frenchVoice) u.voice = frenchVoice;
-  u.rate = 0.92;
-  u.pitch = 1;
-  u.volume = 1;
+  u.rate = 0.92; u.pitch = 1; u.volume = 1;
+  if (onEnd) u.onend = onEnd;
   speechSynthesis.speak(u);
 }
 
-// ============ SCREENS ============ 
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   window.scrollTo(0, 0);
 }
+function showInfo() { renderInfo(); showScreen('screen-info'); }
+function backHome() { renderHome(); showScreen('screen-home'); }
 
-function showInfo() {
-  renderInfo();
-  showScreen('screen-info');
-}
-
-function backHome() {
-  renderHome();
-  showScreen('screen-home');
-}
-
-// ============ HOME RENDER ============ 
 function renderHome() {
-  // Greeting
   const hour = new Date().getHours();
   let g = 'Bonjour';
   if (hour >= 18) g = 'Bonsoir';
   else if (hour >= 12) g = 'Bon après-midi';
   document.getElementById('greeting').textContent = g;
 
-  // Week days
   const days = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
   const now = new Date();
-  const dayOfWeek = (now.getDay() + 6) % 7; // 0 = Monday
+  const dayOfWeek = (now.getDay() + 6) % 7;
   const monday = new Date(now);
   monday.setDate(now.getDate() - dayOfWeek);
 
@@ -1212,19 +887,18 @@ function renderHome() {
     container.appendChild(el);
   }
 
-  // Preview list
   const list = document.getElementById('preview-list');
   list.innerHTML = '';
   EXERCISES.forEach((ex, i) => {
     const totalSec = ex.duration * ex.sides;
-    const minLabel = totalSec >= 60 ? Math.round(totalSec/60*10)/10 + ' min' : totalSec + ' sec';
+    const label = totalSec >= 60 ? Math.round(totalSec/60*10)/10 + ' min' : totalSec + ' sec';
     const el = document.createElement('div');
     el.className = 'preview-item';
     el.innerHTML = `
       <div class="preview-num">${i+1}</div>
       <div class="preview-info">
         <div class="preview-name">${ex.name}</div>
-        <div class="preview-duration">${minLabel}</div>
+        <div class="preview-duration">${label}</div>
       </div>
       <div class="preview-chevron">›</div>
     `;
@@ -1232,17 +906,13 @@ function renderHome() {
   });
 }
 
-// ============ SESSION ============ 
 function startSession() {
-  // iOS requires speech init from user gesture
   if ('speechSynthesis' in window) {
     const init = new SpeechSynthesisUtterance(' ');
     init.volume = 0.01;
     speechSynthesis.speak(init);
   }
-  state.currentExo = 0;
-  state.currentSide = 0;
-  state.isPaused = false;
+  state.currentExo = 0; state.currentSide = 0;
   showScreen('screen-session');
   loadExercise();
 }
@@ -1251,29 +921,42 @@ function loadExercise() {
   const ex = EXERCISES[state.currentExo];
   state.timeLeft = ex.duration;
   state.totalTime = ex.duration;
+  state.phase = 'ready';
+  if (state.timerInterval) clearInterval(state.timerInterval);
+
+  const listenBtn = document.getElementById('listen-btn');
+  const listenLabel = document.getElementById('listen-label');
+  if (listenBtn && listenLabel) {
+    listenBtn.classList.remove('speaking');
+    listenLabel.textContent = 'Écouter les instructions';
+  }
 
   const content = document.getElementById('exo-content');
   content.innerHTML = `
     <div class="fade-in">
       <div class="exo-num-label">Exercice ${state.currentExo + 1} sur ${EXERCISES.length}</div>
-      <div class="exo-name">${ex.name}</div>
-      <div class="exo-visual">${ex.svg}</div>
-      <div class="timer-container">
+      <div class="exo-title-row">
+        <h2 class="exo-name">${ex.name}</h2>
+        <button class="why-btn" onclick="openWhy()" aria-label="Pourquoi cet exercice">?</button>
+      </div>
+      <div class="timer-hero">
         <div class="timer-ring">
           <svg viewBox="0 0 180 180">
             <circle class="bg" cx="90" cy="90" r="82"/>
             <circle class="progress" id="timer-circle" cx="90" cy="90" r="82"
-              stroke-dasharray="515.22" stroke-dashoffset="0"/>
+              stroke-dasharray="515.22" stroke-dashoffset="515.22"/>
           </svg>
-          <div class="timer-text" id="timer-text">${ex.duration}</div>
+          <div class="timer-center">
+            <div class="timer-text ready" id="timer-text">${ex.duration}</div>
+            <div class="timer-unit" id="timer-unit">secondes</div>
+          </div>
         </div>
-        <div class="timer-subtext">${ex.sideLabels[state.currentSide]}</div>
+        <div class="timer-label" id="timer-label">${ex.sideLabels[state.currentSide]}</div>
       </div>
       <div class="exo-tip">${ex.tip}</div>
     </div>
   `;
 
-  // Progress bar
   const totalSteps = EXERCISES.reduce((s, e) => s + e.sides, 0);
   let currentStep = 0;
   for (let i = 0; i < state.currentExo; i++) currentStep += EXERCISES[i].sides;
@@ -1282,39 +965,126 @@ function loadExercise() {
   document.getElementById('progress-fill').style.width = pct + '%';
   document.getElementById('progress-label').textContent = `${state.currentExo+1}/${EXERCISES.length}`;
 
-  // Announce
-  const announcement = state.currentSide === 0
-    ? ex.voice
-    : (ex.sides === 2 ? 'Maintenant, change de côté.' : '');
-  speak(announcement);
+  updateMainButton();
+}
 
-  // Start timer
-  startTimer();
+function updateMainButton() {
+  const btn = document.getElementById('main-btn');
+  const listenBtn = document.getElementById('listen-btn');
+  btn.classList.remove('paused', 'done');
+
+  if (state.phase === 'ready') {
+    btn.textContent = 'Démarrer';
+    listenBtn.style.display = '';
+  } else if (state.phase === 'running') {
+    btn.textContent = 'Pause';
+    listenBtn.style.display = 'none';
+  } else if (state.phase === 'paused') {
+    btn.textContent = 'Reprendre';
+    btn.classList.add('paused');
+    listenBtn.style.display = '';
+  } else if (state.phase === 'finished') {
+    const ex = EXERCISES[state.currentExo];
+    const isLastSide = !(ex.sides === 2 && state.currentSide === 0);
+    const isLastExo = state.currentExo >= EXERCISES.length - 1;
+    if (isLastExo && isLastSide) btn.textContent = 'Terminer ✓';
+    else if (!isLastSide) btn.textContent = 'Changer de côté →';
+    else btn.textContent = 'Suivant →';
+    btn.classList.add('done');
+    listenBtn.style.display = 'none';
+  }
+}
+
+function mainAction() {
+  if (state.phase === 'ready') startTimer();
+  else if (state.phase === 'running') pauseTimer();
+  else if (state.phase === 'paused') resumeTimer();
+  else if (state.phase === 'finished') advance();
+}
+
+function listenInstructions() {
+  const ex = EXERCISES[state.currentExo];
+  const btn = document.getElementById('listen-btn');
+  const label = document.getElementById('listen-label');
+  btn.classList.add('speaking');
+  label.textContent = 'Lecture en cours…';
+  speak(ex.voice, () => {
+    btn.classList.remove('speaking');
+    label.textContent = 'Réécouter';
+  });
 }
 
 function startTimer() {
-  if (state.timerInterval) clearInterval(state.timerInterval);
+  state.phase = 'running';
+  updateMainButton();
+  speak("C'est parti.");
+  runTimer();
+}
+
+function runTimer() {
   updateTimerDisplay();
   state.timerInterval = setInterval(() => {
-    if (state.isPaused) return;
+    if (state.phase !== 'running') return;
     state.timeLeft--;
     updateTimerDisplay();
-    // Voice countdown at 10, 5, 3, 2, 1
     if ([10, 5, 3, 2, 1].includes(state.timeLeft) && state.timeLeft !== state.totalTime) {
       speak(state.timeLeft.toString());
     }
     if (state.timeLeft <= 0) {
       clearInterval(state.timerInterval);
-      advance();
+      onTimerFinish();
     }
   }, 1000);
 }
 
+function pauseTimer() {
+  state.phase = 'paused';
+  updateMainButton();
+  if ('speechSynthesis' in window) speechSynthesis.pause();
+}
+
+function resumeTimer() {
+  state.phase = 'running';
+  updateMainButton();
+  if ('speechSynthesis' in window) speechSynthesis.resume();
+}
+
+function onTimerFinish() {
+  state.phase = 'finished';
+  const ex = EXERCISES[state.currentExo];
+  const timerText = document.getElementById('timer-text');
+  const timerUnit = document.getElementById('timer-unit');
+  const label = document.getElementById('timer-label');
+  const circle = document.getElementById('timer-circle');
+
+  if (timerText) {
+    timerText.textContent = '✓';
+    timerText.classList.remove('ready');
+    timerText.classList.add('finished');
+  }
+  if (timerUnit) timerUnit.textContent = '';
+  if (label) {
+    label.textContent = 'Terminé';
+    label.classList.add('finished');
+  }
+  if (circle) circle.style.strokeDashoffset = '0';
+
+  const isLastSide = !(ex.sides === 2 && state.currentSide === 0);
+  const isLastExo = state.currentExo >= EXERCISES.length - 1;
+  if (isLastExo && isLastSide) speak('Séance terminée. Bravo.');
+  else if (!isLastSide) speak('Change de côté quand tu es prête.');
+  else speak('Exercice terminé.');
+  updateMainButton();
+}
+
 function updateTimerDisplay() {
-  document.getElementById('timer-text').textContent = state.timeLeft;
+  const timerText = document.getElementById('timer-text');
+  if (!timerText) return;
+  timerText.textContent = state.timeLeft;
+  timerText.classList.remove('ready', 'finished');
   const circle = document.getElementById('timer-circle');
   if (circle) {
-    const circumference = 515.22; // 2 * PI * 82
+    const circumference = 515.22;
     const offset = circumference * (1 - state.timeLeft / state.totalTime);
     circle.style.strokeDashoffset = offset;
   }
@@ -1326,45 +1096,24 @@ function advance() {
     state.currentSide = 1;
     loadExercise();
   } else {
-    // Next exercise
     state.currentExo++;
     state.currentSide = 0;
-    if (state.currentExo >= EXERCISES.length) {
-      finishSession();
-    } else {
-      loadExercise();
-    }
-  }
-}
-
-function togglePause() {
-  state.isPaused = !state.isPaused;
-  const btn = document.getElementById('pause-btn');
-  if (state.isPaused) {
-    btn.textContent = 'Reprendre';
-    btn.classList.add('paused');
-    if ('speechSynthesis' in window) speechSynthesis.pause();
-  } else {
-    btn.textContent = 'Pause';
-    btn.classList.remove('paused');
-    if ('speechSynthesis' in window) speechSynthesis.resume();
+    if (state.currentExo >= EXERCISES.length) finishSession();
+    else loadExercise();
   }
 }
 
 function nextExercise() {
   if (state.timerInterval) clearInterval(state.timerInterval);
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
   advance();
 }
 
 function prevExercise() {
   if (state.timerInterval) clearInterval(state.timerInterval);
-  if (state.currentSide === 1) {
-    state.currentSide = 0;
-  } else if (state.currentExo > 0) {
-    state.currentExo--;
-    state.currentSide = EXERCISES[state.currentExo].sides === 2 ? 1 : 0;
-    state.currentSide = 0; // always start from first side
-  }
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if (state.currentSide === 1) state.currentSide = 0;
+  else if (state.currentExo > 0) { state.currentExo--; state.currentSide = 0; }
   loadExercise();
 }
 
@@ -1374,15 +1123,26 @@ function quitSession() {
   backHome();
 }
 
+function openWhy() {
+  const ex = EXERCISES[state.currentExo];
+  if (state.phase === 'running') pauseTimer();
+  document.getElementById('why-title').textContent = ex.name;
+  document.getElementById('why-body').textContent = ex.why;
+  document.getElementById('why-modal').classList.add('active');
+}
+
+function closeWhy(event) {
+  if (event && event.target !== event.currentTarget) return;
+  document.getElementById('why-modal').classList.remove('active');
+}
+
 function finishSession() {
   if (state.timerInterval) clearInterval(state.timerInterval);
   speak('Bravo. Séance terminée.');
-  // Mark today as done
   const today = new Date().toISOString().split('T')[0];
   state.done[today] = true;
   saveState();
 
-  // Count sessions this week
   const now = new Date();
   const dayOfWeek = (now.getDay() + 6) % 7;
   const monday = new Date(now);
@@ -1394,21 +1154,17 @@ function finishSession() {
     if (state.done[d.toISOString().split('T')[0]]) count++;
   }
   document.getElementById('done-streak').textContent = count;
-
   showScreen('screen-done');
 }
 
-// ============ INFO / SETTINGS ============ 
 function renderInfo() {
   document.getElementById('voice-switch').classList.toggle('on', state.voiceEnabled);
 }
-
 function toggleVoice() {
   state.voiceEnabled = !state.voiceEnabled;
   document.getElementById('voice-switch').classList.toggle('on', state.voiceEnabled);
   saveState();
 }
-
 function resetWeek() {
   if (confirm('Réinitialiser les séances de cette semaine ?')) {
     const now = new Date();
@@ -1421,14 +1177,13 @@ function resetWeek() {
       delete state.done[d.toISOString().split('T')[0]];
     }
     saveState();
+    renderInfo();
   }
 }
 
-// ============ INIT ============ 
 loadState();
 renderHome();
 
-// Prevent double-tap zoom on iOS
 let lastTouchEnd = 0;
 document.addEventListener('touchend', function(event) {
   const now = Date.now();
