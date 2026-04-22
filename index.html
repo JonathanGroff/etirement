@@ -627,8 +627,8 @@
             10 minutes
           </div>
           <div class="session-meta-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>
-            Sur tapis
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"/><path d="M4 6v12c0 1.1.9 2 2 2h14v-4"/><path d="M18 12a2 2 0 0 0-2 2c0 1.1.9 2 2 2h4v-4h-4z"/></svg>
+            Sans s'allonger
           </div>
         </div>
         <button class="start-btn" onclick="startSession()">Commencer la séance</button>
@@ -699,7 +699,7 @@
 
     <div class="info-section">
       <h3>Pourquoi ce programme</h3>
-      <p>La cervicalgie et les vertiges liés à la coordination entre les yeux et l'oreille interne ont souvent un lien direct avec les muscles du cou. Ce programme agit sur <strong>trois plans</strong> : détendre les muscles du cou, assouplir le corps entier pour améliorer la posture globale, et recalibrer la coordination œil-cou-oreille.</p>
+      <p>La cervicalgie et les vertiges liés à la coordination entre les yeux et l'oreille interne ont souvent un lien direct avec les muscles du cou. Ce programme agit sur <strong>trois plans</strong> : détendre les muscles du cou, assouplir le corps entier pour améliorer la posture globale, et recalibrer la coordination œil-cou-oreille. <strong>Tous les exercices se font assise ou à genoux</strong>, sans jamais passer en position allongée, pour éviter de déclencher les vertiges liés aux cristaux de l'oreille interne.</p>
     </div>
 
     <div class="info-section">
@@ -709,7 +709,7 @@
 
     <div class="info-section">
       <h3>Règles d'or</h3>
-      <p><strong>Lentement</strong>, jamais d'à-coups.<br><strong>Respiration libre</strong>, ne jamais bloquer.<br><strong>Ça tire, ça ne fait pas mal.</strong><br>En cas de vertige : fermer les yeux, respirer lentement, attendre.</p>
+      <p><strong>Lentement</strong>, jamais d'à-coups.<br><strong>Respiration libre</strong>, ne jamais bloquer.<br><strong>Ça tire, ça ne fait pas mal.</strong><br>En cas de vertige : fermer les yeux, respirer lentement, attendre que ça passe avant de reprendre.</p>
     </div>
 
     <div style="margin-top: 18px;">
@@ -745,57 +745,57 @@
 const EXERCISES = [
   {
     name: "Étirement du trapèze",
-    voice: "Étirement du trapèze. Assise en tailleur. Main droite au sol. Amène la main gauche sur le côté droit de la tête et incline doucement vers l'épaule gauche.",
-    tip: "Assise en tailleur. Incline la tête doucement vers l'épaule gauche, main gauche sur la tempe.",
+    voice: "Étirement du trapèze. Assise en tailleur, dos bien droit. Main droite au sol à côté de toi. Amène doucement la main gauche sur le côté droit de la tête et incline la tête vers l'épaule gauche, lentement.",
+    tip: "Assise en tailleur. Incline la tête doucement vers l'épaule gauche, main gauche sur la tempe. Sans forcer.",
     why: "Le trapèze supérieur est le gros muscle qui part de la base du crâne et descend vers l'épaule. Quand il est contracté (stress, écran, mauvaise posture), il tire la tête vers le haut et bloque la nuque. Le détendre soulage directement la sensation de tension cervicale et réduit les maux de tête associés.",
     duration: 30, sides: 2,
     sideLabels: ["Côté droit", "Côté gauche"]
   },
   {
-    name: "Rétraction cervicale",
-    voice: "Rétraction cervicale. Allongée sur le dos, tête au sol. Rentre doucement le menton comme pour faire un double menton, sans lever la tête.",
-    tip: "Allongée sur le dos. Rentre le menton sans lever la tête. Tiens 5 secondes, relâche, répète.",
-    why: "C'est l'exercice le plus important pour tes vertiges. Il cible les muscles sous-occipitaux (à la base du crâne), ultra riches en capteurs de position qui renseignent le cerveau sur où se trouve la tête. Quand ils sont tendus, ils envoient des infos brouillées au cerveau — c'est une cause majeure des vertiges cervicogéniques. C'est l'exercice le plus recommandé en kinésithérapie pour ce type de problème.",
+    name: "Rétraction cervicale assise",
+    voice: "Rétraction cervicale. Assise bien droite, de préférence le dos contre un mur. Rentre doucement le menton comme pour faire un double menton, sans baisser la tête. La nuque s'allonge vers le haut. Tiens 5 secondes, puis relâche.",
+    tip: "Assise dos droit, contre un mur si possible. Rentre le menton (double menton), tiens 5 secondes, relâche.",
+    why: "C'est l'exercice le plus important pour tes vertiges. Il cible les muscles sous-occipitaux, à la base du crâne, qui sont remplis de capteurs de position renseignant le cerveau sur l'orientation de la tête. Quand ils sont tendus, ils envoient des infos brouillées au cerveau — c'est une cause majeure des vertiges cervicogéniques. La version assise permet de travailler ce muscle en toute sécurité, sans déclencher les vertiges liés aux cristaux de l'oreille interne.",
     duration: 60, sides: 1,
     sideLabels: ["Répéter 12 fois"]
   },
   {
-    name: "Rotations de la tête",
-    voice: "Rotations lentes. Toujours allongée. Tourne doucement la tête vers la droite, reviens au centre, puis vers la gauche. Très lentement.",
-    tip: "Allongée sur le dos. Tourne la tête lentement à droite, centre, gauche.",
-    why: "Récupère la mobilité en rotation (souvent limitée en cas de cervicalgie) et fait travailler les capteurs proprioceptifs cervicaux. En position allongée, le cou est déchargé du poids de la tête, donc l'exercice est plus doux que debout et plus sûr si tu as des vertiges.",
+    name: "Rotations douces de la tête",
+    voice: "Rotations douces. Assise bien droite, regard à l'horizontale. Tourne doucement la tête vers la droite, comme pour regarder derrière toi. Reviens au centre, puis vers la gauche. Très lentement, sans forcer.",
+    tip: "Assise dos droit, regard horizontal. Tourne la tête lentement à droite, centre, gauche. Sans à-coups.",
+    why: "Récupère la mobilité en rotation, souvent limitée en cas de cervicalgie, et fait travailler les capteurs de position du cou. En restant bien assise avec la tête droite, la rotation se fait dans l'axe horizontal uniquement — un mouvement qui ne stimule pas les canaux de l'oreille interne responsables des vertiges de position.",
     duration: 60, sides: 1,
     sideLabels: ["8 rotations par côté"]
   },
   {
     name: "Posture de l'enfant",
-    voice: "Posture de l'enfant. À genoux, fesses sur les talons. Descends le front vers le tapis et étends les bras devant toi. Respire profondément.",
+    voice: "Posture de l'enfant. À genoux, fesses sur les talons. Descends doucement le front vers le tapis et étends les bras devant toi. Respire profondément dans cette position.",
     tip: "À genoux, fesses sur les talons, front au sol, bras étendus devant. Étire tout le dos.",
     why: "Étire toute la colonne vertébrale, les épaules et le bas du dos en même temps. Une colonne raide en bas impose plus de travail au cou en haut — en relâchant tout le dos, on soulage mécaniquement le cou. C'est aussi une posture très apaisante qui active le système nerveux parasympathique.",
     duration: 90, sides: 1,
     sideLabels: ["Respire profondément"]
   },
   {
-    name: "Figure 4 allongée",
-    voice: "Figure 4. Allongée sur le dos. Cheville droite sur le genou gauche. Passe les mains derrière la cuisse gauche et ramène-la vers toi. Étirement de la hanche droite.",
-    tip: "Allongée. Cheville droite sur genou gauche, ramène la cuisse gauche vers toi.",
-    why: "Les hanches raides basculent le bassin et déséquilibrent toute la chaîne posturale jusqu'au cou. Des hanches souples = une meilleure posture assise et debout = moins de tensions cervicales en cascade. Cet étirement cible le piriforme et les fessiers.",
+    name: "Étirement du pyramidal",
+    voice: "Étirement du pyramidal. Assise, dos bien droit. Place la cheville droite juste au-dessus du genou gauche, en formant un quatre avec tes jambes. Penche-toi doucement en avant à partir des hanches, en gardant le dos droit. Tu dois sentir l'étirement dans la fesse droite.",
+    tip: "Assise, cheville droite au-dessus du genou gauche (forme un 4). Penche-toi en avant, dos droit.",
+    why: "Les hanches raides basculent le bassin et déséquilibrent toute la chaîne posturale jusqu'au cou. Des hanches souples égalent une meilleure posture assise et debout, donc moins de tensions cervicales en cascade. Cet étirement cible le piriforme et les fessiers profonds, et se fait entièrement assise sans passer par la position allongée.",
     duration: 45, sides: 2,
     sideLabels: ["Côté droit", "Côté gauche"]
   },
   {
     name: "Papillon assis",
-    voice: "Papillon. Assise, plantes de pieds jointes, genoux écartés. Tiens tes pieds et penche-toi doucement en avant à partir des hanches.",
-    tip: "Assise, pieds joints, genoux écartés. Penche-toi en avant à partir des hanches.",
-    why: "Ouvre les hanches dans l'autre sens (intérieur des cuisses, adducteurs) et étire doucement le bas du dos. Combiné au pigeon, il rend les hanches complètement libres dans toutes les directions, ce qui améliore la posture globale.",
+    voice: "Papillon. Assise, plantes de pieds jointes l'une contre l'autre, genoux écartés sur les côtés. Tiens tes pieds avec tes mains et penche-toi doucement en avant à partir des hanches.",
+    tip: "Assise, plantes des pieds collées, genoux écartés. Penche-toi en avant à partir des hanches.",
+    why: "Ouvre les hanches dans l'autre sens (intérieur des cuisses, adducteurs) et étire doucement le bas du dos. Combiné au pyramidal, il rend les hanches complètement libres dans toutes les directions, ce qui améliore la posture globale.",
     duration: 60, sides: 1,
     sideLabels: ["Hanches et dos"]
   },
   {
-    name: "Torsion allongée",
-    voice: "Torsion allongée. Allongée sur le dos. Ramène le genou droit vers la poitrine, puis laisse-le tomber doucement vers la gauche en tournant la colonne. Les épaules restent au sol. Tourne la tête vers la droite. Respire profondément.",
-    tip: "Allongée sur le dos. Genou droit qui tombe vers la gauche, tête tournée à droite. Épaules au sol.",
-    why: "C'est un étirement complet extrêmement efficace : il ouvre la cage thoracique, étire les muscles du milieu et du bas du dos, relâche les hanches et mobilise en douceur toute la colonne vertébrale en rotation. La rotation de la colonne est un mouvement essentiel souvent oublié. En gardant les épaules au sol, on étire aussi les pectoraux et les muscles des épaules — une zone généralement contractée chez les personnes qui ont une cervicalgie (posture voûtée). C'est aussi l'un des exercices les plus apaisants pour terminer une séance : il détend le système nerveux et prépare au retour au calme.",
+    name: "Torsion assise",
+    voice: "Torsion assise. Assise en tailleur, dos bien droit. Pose la main droite sur le genou gauche, et la main gauche derrière toi au sol. Tourne doucement le buste et la tête vers la gauche. Les fesses restent bien au sol. Respire profondément dans la torsion.",
+    tip: "Assise en tailleur. Main droite sur genou gauche, main gauche derrière toi. Tourne le buste à gauche. Respire.",
+    why: "Étire les muscles du dos en rotation, ouvre la cage thoracique et relâche les épaules — une zone généralement contractée chez les personnes qui ont une cervicalgie (posture voûtée). La rotation de la colonne est un mouvement essentiel souvent oublié. Cette version assise permet de bien contrôler le mouvement et de rester maître de la vitesse, sans aucun risque pour les cristaux de l'oreille interne.",
     duration: 60, sides: 2,
     sideLabels: ["Côté gauche", "Côté droit"]
   }
